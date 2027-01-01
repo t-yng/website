@@ -66,6 +66,14 @@ export function PostContent({ html }: Props) {
         "& pre:has(code)": {
           padding: "1rem",
         },
+        "& .mermaid-diagram": {
+          marginTop: "1rem",
+          overflow: "auto",
+        },
+        "& .mermaid-diagram svg": {
+          display: "block",
+          marginX: "auto",
+        },
         "& code": {
           fontSize: "0.875rem",
           fontFamily: "'SFMono-Regular', Consolas, 'Liberation Mono', Menlo, Courier, monospace",

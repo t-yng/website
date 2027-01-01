@@ -17,7 +17,12 @@ let shikiPlugin: ((md: MarkdownIt) => void) | null = null;
 async function getShikiPlugin() {
   if (!shikiPlugin) {
     const { default: Shiki } = await import("@shikijs/markdown-it");
-    shikiPlugin = await Shiki({ theme: "dark-plus" });
+    shikiPlugin = await Shiki({
+      theme: "dark-plus",
+      // An unknown language throws without a fallback, which fails the whole build.
+      // @ts-expect-error "text" works at runtime but is missing from the type
+      fallbackLanguage: "text",
+    });
   }
   return shikiPlugin;
 }
@@ -50,6 +55,13 @@ export class PostRepository {
     const md = new MarkdownIt({ html: true, breaks: true });
     const shiki = await getShikiPlugin();
     md.use(shiki);
+
+    // Mermaid blocks are drawn in the browser by MermaidDiagrams
+    const highlight = md.options.highlight;
+    md.options.highlight = (code, lang, attrs) =>
+      lang === "mermaid"
+        ? `<pre data-mermaid><code>${md.utils.escapeHtml(code)}</code></pre>`
+        : (highlight?.(code, lang, attrs) ?? "");
 
     (md.renderer.rules.image as RenderRule) = (tokens, idx, options, _env, self) => {
       const token = tokens[idx];

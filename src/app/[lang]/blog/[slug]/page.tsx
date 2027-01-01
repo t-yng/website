@@ -6,6 +6,7 @@ import { css } from "@/styled-system/css";
 import { NotFoundPostError } from "@/lib/error";
 import { formatDate } from "@/lib/format";
 import type { Locale } from "@/lib/i18n";
+import { MermaidDiagrams } from "../_components/MermaidDiagrams";
 import { PostContent } from "../_components/PostContent";
 import { PostRepository } from "../_repositories/PostRepository";
 
@@ -157,6 +158,7 @@ export default async function PostPage({ params }: Props) {
         </header>
 
         <PostContent html={post.content} />
+        {post.content.includes("<pre data-mermaid>") && <MermaidDiagrams key={`${locale}/${slug}`} />}
       </article>
     </div>
   );
