@@ -20,7 +20,8 @@ export function generateStaticParams() {
   return locales.flatMap((lang) =>
     new TagRepository().getAllTags(lang).map((tag) => ({
       lang,
-      tag: encodeURIComponent(tag.name.toLowerCase()),
+      // Next.js encodes the params itself, so encoding here would encode them twice.
+      tag: tag.name.toLowerCase(),
     })),
   );
 }
